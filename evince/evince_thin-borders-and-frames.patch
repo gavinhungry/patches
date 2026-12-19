@@ -1,6 +1,6 @@
 diff -ru evince.ORIG/src/evince/libdocument/ev-document-misc.c evince/src/evince/libdocument/ev-document-misc.c
---- evince.ORIG/src/evince/libdocument/ev-document-misc.c	2021-05-24 09:58:32.387879430 -0700
-+++ evince/src/evince/libdocument/ev-document-misc.c	2021-05-24 10:09:02.686599337 -0700
+--- evince.ORIG/src/evince/libdocument/ev-document-misc.c	2026-12-19 09:46:15.383598123 -0800
++++ evince/src/evince/libdocument/ev-document-misc.c	2026-12-19 09:46:15.760959997 -0800
 @@ -63,11 +63,11 @@
  				 width_r + 4,
  				 height_r + 4);

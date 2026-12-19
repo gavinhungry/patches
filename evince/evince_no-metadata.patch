@@ -1,7 +1,7 @@
 diff -ru evince.ORIG/src/evince/shell/ev-metadata.c evince/src/evince/shell/ev-metadata.c
---- evince.ORIG/src/evince/shell/ev-metadata.c	2021-05-24 09:58:32.391212757 -0700
-+++ evince/src/evince/shell/ev-metadata.c	2021-05-24 10:01:48.950806109 -0700
-@@ -304,22 +304,5 @@
+--- evince.ORIG/src/evince/shell/ev-metadata.c	2026-12-19 09:46:15.386215623 -0800
++++ evince/src/evince/shell/ev-metadata.c	2026-12-19 09:46:15.574172009 -0800
+@@ -297,22 +297,5 @@
  gboolean
  ev_is_metadata_supported_for_file (GFile *file)
  {

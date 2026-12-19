@@ -1,9 +1,9 @@
 diff -ru evince.ORIG/src/evince/libview/ev-view.c evince/src/evince/libview/ev-view.c
---- evince.ORIG/src/evince/libview/ev-view.c	2021-05-24 09:58:32.387879430 -0700
-+++ evince/src/evince/libview/ev-view.c	2021-05-24 10:04:42.017121183 -0700
-@@ -8736,11 +8736,7 @@
- ev_view_set_loading (EvView 	  *view,
- 		     gboolean      loading)
+--- evince.ORIG/src/evince/libview/ev-view.c	2026-12-19 09:46:15.384501343 -0800
++++ evince/src/evince/libview/ev-view.c	2026-12-19 09:46:15.480487929 -0800
+@@ -9272,11 +9272,7 @@
+ view_set_loading (EvView   *view,
+ 		  gboolean  loading)
  {
 -	if (view->loading == loading)
 -		return;
