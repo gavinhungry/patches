@@ -1,9 +1,9 @@
 diff -ru gtk-nocsd-git.ORIG/src/gtk-nocsd-git/Source/GTK-NoCSD.c gtk-nocsd-git/src/gtk-nocsd-git/Source/GTK-NoCSD.c
---- gtk-nocsd-git.ORIG/src/gtk-nocsd-git/Source/GTK-NoCSD.c	2026-08-21 16:06:38.938603064 -0700
-+++ gtk-nocsd-git/src/gtk-nocsd-git/Source/GTK-NoCSD.c	2026-08-21 16:06:38.940633552 -0700
-@@ -1659,19 +1659,45 @@
- 	}
- }
+--- gtk-nocsd-git.ORIG/src/gtk-nocsd-git/Source/GTK-NoCSD.c	2026-12-19 09:57:59.467091965 -0800
++++ gtk-nocsd-git/src/gtk-nocsd-git/Source/GTK-NoCSD.c	2026-12-19 09:57:59.468908188 -0800
+@@ -2112,19 +2112,46 @@
+ 
+ // BEGIN GTK3 header check
  
 +static gboolean GTKNoCSDGTK3EmptyTitleSize(gpointer Data) {
 +	// Make the headerbar take as much space as it would naturally after GTK has
@@ -23,7 +23,7 @@ diff -ru gtk-nocsd-git.ORIG/src/gtk-nocsd-git/Source/GTK-NoCSD.c gtk-nocsd-git/s
 +	return FALSE;
 +}
 +
- void GTKNoCSDGTK3EmptyTitleChanged(GtkWidget *Header,
+ static void GTKNoCSDGTK3EmptyTitleChanged(GtkWidget *Header,
  	G_GNUC_UNUSED GParamSpec *Spec, G_GNUC_UNUSED gpointer Data) {
 -	// Make the headerbar take as much space as it would naturally
 +	// Title changes can occur while GTK is measuring this headerbar. Defer the
@@ -41,13 +41,14 @@ diff -ru gtk-nocsd-git.ORIG/src/gtk-nocsd-git/Source/GTK-NoCSD.c gtk-nocsd-git/s
 +	}
  }
  
- void GTKNoCSDGTK3SetEmptyTitle(GtkWidget *Header, bool Setup) {
+ static void GTKNoCSDGTK3SetEmptyTitle(GtkWidget *Header, bool Setup) {
  	// Set up empty title with size monitoring for GTK3
  
  	if (!Setup) {
 +		// A pending idle callback will release its reference without resizing.
 +		o_g_object_set_data((GObject *) Header, "GTKNoCSDEmptyTitlePending",
 +			NULL);
++
  		o_gtk_widget_set_size_request(Header, -1, -1);
  
  		// WARNING: Macro
